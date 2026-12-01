@@ -25,6 +25,7 @@ Each entry: decision, alternatives, reason, trade-off. Reasons come from my requ
 - **Alternatives:** expose the interface to the internet; a self-built WireGuard tunnel.
 - **Reason:** nothing is published, and only the owner's authenticated devices can reach port 8006 remotely. The Tailscale account uses two-factor login.
 - **Trade-off:** Tailscale is a managed service built on WireGuard; this is not a hand-built tunnel and is not described as one.
+- **Also used for NAS access:** the same tailnet carries remote access to the NAS and the password file from the owner's own devices. A self-managed WireGuard tunnel was not chosen because Tailscale uses WireGuard underneath and adds device authentication, two-factor login on the account and no open router port, with no keys or public endpoint for me to manage.
 
 ## 5. Three datasets and three logins
 
@@ -42,3 +43,17 @@ Each entry: decision, alternatives, reason, trade-off. Reasons come from my requ
 
 - **Reason:** snapshots undo accidental deletion and edits. See `backup-strategy.md` for why no separate backup is kept.
 - **Trade-off:** snapshots do not protect against disk failure or theft.
+
+## 8. Password manager: a KeePass file, not a hosted service
+
+- **Decision:** the password database is one encrypted KeePass file stored in `tank/private`. It is opened with KeePassXC on the PC and KeePassium on the iPhone, reached over the home network or Tailscale.
+- **Alternatives:** self-hosted Vaultwarden; a hosted password manager.
+- **Reason:** no server to run or patch, no web login to protect, and the file is encrypted by its own master password in addition to the encrypted dataset.
+- **Trade-off:** edits should happen on one device at a time to avoid conflicted copies, and there is no web vault or family sharing. The master password cannot be reset. The phone keeps an offline copy, and daily snapshots of `private` (kept one month) protect against accidental deletion. This is not a separate backup.
+
+## 9. Minecraft server: own VM, isolated network, outbound tunnel
+
+- **Decision:** a vanilla Minecraft server runs in its own Proxmox VM with 4 GiB RAM, on an isolated virtual network. Friends reach it through a Cloudflare Tunnel on a custom domain. The whitelist is on and online mode is on.
+- **Alternatives:** forwarding a port on the home router; running it on the NAS or the Proxmox host; a rented server.
+- **Reason:** the tunnel is an outbound connection, so no router port is opened and the home address is not published. A separate VM on an isolated network keeps a compromised game server away from the NAS and the Proxmox login page. Online mode checks accounts against Mojang; the whitelist limits who can join.
+- **Trade-off:** the world exists only on this VM and is not backed up. The server depends on a third-party service (Cloudflare) and on a domain name, which is deliberately not published in this repository.

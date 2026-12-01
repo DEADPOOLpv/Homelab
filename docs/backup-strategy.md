@@ -18,6 +18,7 @@ No separate backup is kept. This is deliberate.
 | Disk failure                     | No         | Single disk, no redundancy; data on the NAS would be lost        |
 | Theft, fire, power surge         | No         | One machine, one location                                        |
 | Camera footage                   | Partly     | Each camera keeps its own SD card                                |
+| Minecraft world                  | No         | Lives only on its VM; it is replaceable, so no copy is kept      |
 
 ## Not claimed
 

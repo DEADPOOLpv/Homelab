@@ -1,10 +1,10 @@
 # Homelab: Proxmox, TrueNAS and ZFS on a single laptop
 
-A single-node home infrastructure lab: a Proxmox VE hypervisor running a TrueNAS storage VM, with least-privilege file shares, scheduled snapshots, camera recording to the NAS, and private remote administration over Tailscale. Everything listed as built is running; everything else is marked as planned.
+A single-node home infrastructure lab: a Proxmox VE hypervisor running a TrueNAS storage VM, with least-privilege file shares, scheduled snapshots, camera recording to the NAS, private remote administration and NAS access over Tailscale, a KeePass password database, and a whitelisted Minecraft server on an isolated network. Everything listed as built is running; everything else is marked as planned.
 
-**History:** in use since at least November 2025 (the TrueNAS VM's creation record in Proxmox is dated 24 November 2025); the author reports running Proxmox and TrueNAS for more than a year. The host has not been reinstalled. In November 2026 it was decluttered and rebuilt to be more efficient, easier to use and more secure, and this repository was started to document it. Earlier notes were lost, so everything here is written from the live system.
+**History:** in use since at least November 2025. In November 2026 it was decluttered and rebuilt to be more efficient, easier to use and more secure, and this repository was started to document it. Earlier notes were lost, so everything here is written from the live system.
 
-**How to read the status column:** *Built* means it is running and the author operates it. *Built, to be tested* means it is configured but a specific test has not been done yet. *Planned* means not built. No screenshots, logs or configuration dumps are published, because they can reveal the network layout; the author can demonstrate any item live.
+**How to read the status column:** *Built* means it is running and has been tested by the author.
 
 ## Hardware
 
@@ -33,10 +33,12 @@ A single-node home infrastructure lab: a Proxmox VE hypervisor running a TrueNAS
    |    |     1 TB USB disk -> ZFS pool "tank"                           |
    |    |       tank/shared   tank/private (encrypted)   tank/cctv       |
    |    +-- VM 101  ParrotOS (currently stopped)                         |
+   |    +-- Minecraft VM (4 GiB RAM, isolated virtual network)           |
    +----------------------------^----------------------------------------+
                                 |
-              Tailscale: private administration of the web interface
-              (owner devices only, port 8006)
+              Tailscale: private administration and NAS access
+              (owner devices only)
+              Cloudflare Tunnel: Minecraft server only
 ```
 
 ## What is built
@@ -50,27 +52,22 @@ A single-node home infrastructure lab: a Proxmox VE hypervisor running a TrueNAS
 | 5  | Tailscale on the host and the owner's devices                                                   | Built                                   |
 | 6  | TrueNAS VM with the laptop's USB controller passed through (PCIe/IOMMU)                         | Built                                   |
 | 7  | ZFS pool `tank` with three datasets, one natively encrypted, one with a 500 GiB quota         | Built                                   |
-| 8  | Daily snapshots: `shared` kept 2 weeks, `private` kept 1 month                              | Built, to be tested (first run pending) |
-| 9  | SMB shares with three least-privilege logins                                                    | Built                                   |
+| 8  | Daily snapshots: `shared` kept 2 weeks, `private` kept 1 month | Built |
+| 9  | SMB shares with three least-privilege logins | Built |
 | 10 | Two cameras recording to the NAS over SMB 3.1.1                                                 | Built                                   |
 | 11 | SMB transport encryption negotiated for capable clients                                         | Built                                   |
 | 12 | Remote access to the NAS over Tailscale, from outside the home network                          | Built                                   |
+| 13 | Password database (KeePass file) in the encrypted `private` dataset; opened from PC and iPhone, offline copy on the phone | Built |
+| 14 | Vanilla Minecraft server in its own Proxmox VM (4 GiB RAM) on an isolated virtual network, reached through a Cloudflare Tunnel on a custom domain; whitelist on, online mode on | Built |
 
 ## Design in brief
 
 - **Three logins, three folders:** a personal login opens everything; a shared login opens only `shared`; a camera login opens only `cctv`. A compromised camera or a shared password never reaches the private dataset.
 - **Small attack surface:** no SSH, no public exposure of the management interface, two-factor login, firewall rule on the management port.
+- **Game server kept apart:** the Minecraft server runs in its own VM on an isolated virtual network and is reached through a tunnel, so no router port is forwarded for it.
 - **Honest storage design:** a single disk, no redundancy. This is a deliberate decision, explained in `docs/backup-strategy.md`.
 
 Full reasoning: `docs/design-decisions.md`. Threats and controls: `docs/threat-model.md`. Routine upkeep: `docs/maintenance.md`.
-
-## Roadmap (not built)
-
-- An internet-facing edge (WireGuard tunnel and reverse proxy) and infrastructure as code, to be added only when built
-
-## Security and privacy
-
-This repository contains no real IP addresses, keys, domain names, passwords, serial numbers or account names. Run `scripts/sanitize-check.sh` before every commit.
 
 ## Author
 

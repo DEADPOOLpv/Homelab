@@ -9,3 +9,5 @@
 5. **Snapshots.** Confirm recent snapshots exist for `shared` and `private`.
 6. **Camera folder usage.** Check the `cctv` dataset usage against its 500 GiB quota.
 7. **Tailscale.** Confirm only the expected devices are listed.
+8. **Minecraft server.** Update the server software, restart it, and confirm the whitelist lists only the intended players.
+9. **Password database.** Confirm the file opens on the PC and the phone, and that the master password is still stored on paper.
