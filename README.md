@@ -4,7 +4,7 @@ A single-node home infrastructure lab: a Proxmox VE hypervisor running a TrueNAS
 
 **History:** in use since at least November 2025. In November 2026 it was decluttered and rebuilt to be more efficient, easier to use and more secure, and this repository was started to document it. Earlier notes were lost, so everything here is written from the live system.
 
-**How to read the status column:** *Built* means it is running and has been tested by the author.
+**How to read the status column:** *Built* means it is running and tested. *Built, to be tested* means it is configured but a specific test has not been done yet. *Planned* means not built.
 
 ## Hardware
 
@@ -52,8 +52,8 @@ A single-node home infrastructure lab: a Proxmox VE hypervisor running a TrueNAS
 | 5  | Tailscale on the host and the owner's devices                                                   | Built                                   |
 | 6  | TrueNAS VM with the laptop's USB controller passed through (PCIe/IOMMU)                         | Built                                   |
 | 7  | ZFS pool `tank` with three datasets, one natively encrypted, one with a 500 GiB quota         | Built                                   |
-| 8  | Daily snapshots: `shared` kept 2 weeks, `private` kept 1 month | Built |
-| 9  | SMB shares with three least-privilege logins | Built |
+| 8  | Daily snapshots: `shared` kept 2 weeks, `private` kept 1 month                              | Built                                       |
+| 9  | SMB shares with three least-privilege logins                                                    | Built                                   |
 | 10 | Two cameras recording to the NAS over SMB 3.1.1                                                 | Built                                   |
 | 11 | SMB transport encryption negotiated for capable clients                                         | Built                                   |
 | 12 | Remote access to the NAS over Tailscale, from outside the home network                          | Built                                   |
@@ -68,6 +68,10 @@ A single-node home infrastructure lab: a Proxmox VE hypervisor running a TrueNAS
 - **Honest storage design:** a single disk, no redundancy. This is a deliberate decision, explained in `docs/backup-strategy.md`.
 
 Full reasoning: `docs/design-decisions.md`. Threats and controls: `docs/threat-model.md`. Routine upkeep: `docs/maintenance.md`.
+
+## Roadmap (not built)
+
+- An internet-facing edge (WireGuard tunnel and reverse proxy) and infrastructure as code, to be added only when built
 
 ## Author
 
